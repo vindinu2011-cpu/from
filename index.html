@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Birthday Movie 🎂🍥</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+    }
+
+    /* 🎊 INTRO */
+    #intro {
+      background: linear-gradient(135deg, #0f0f1a, #1a1a2e);
+      color: white;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+    }
+
+    #intro h1 {
+      font-size: 45px;
+      text-shadow: 0 0 20px gold;
+    }
+
+    #intro button {
+      margin-top: 20px;
+      padding: 12px 25px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      background: gold;
+      color: black;
+      font-weight: bold;
+    }
+
+    .confetti {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .confetti::before,
+    .confetti::after {
+      content: "🎊🎉✨🎊🎉✨🎊🎉✨";
+      position: absolute;
+      width: 200%;
+      font-size: 28px;
+      animation: fall 4s linear infinite;
+    }
+
+    .confetti::after {
+      animation-delay: 2s;
+      left: -50%;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-100%); }
+      100% { transform: translateY(100%); }
+    }
+
+    /* 💙 MESSAGE */
+    #msg {
+      display: none;
+      height: 100vh;
+      background: #0f0f0f;
+      color: #ddd;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 30px;
+      flex-direction: column;
+    }
+
+    #msg p {
+      max-width: 700px;
+      font-size: 20px;
+      line-height: 1.8;
+      opacity: 0;
+      animation: fadeInText 3s forwards;
+    }
+
+    @keyframes fadeInText {
+      to { opacity: 1; }
+    }
+
+    /* 🎂 CAKE */
+    #cakeScreen {
+      display: none;
+      height: 100vh;
+      background: #111;
+      justify-content: center;
+      align-items: center;
+      font-size: 90px;
+    }
+
+    /* 🎆 FIREWORKS (keeps running) */
+    #fireworks {
+      display: none;
+      height: 100vh;
+      background: black;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .fireworks-bg {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: url('https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif') center/cover;
+      opacity: 0.8;
+      mix-blend-mode: screen;
+    }
+
+    /* 🍥 FINAL NARUTO SCENE */
+    #narutoFinal {
+      display: none;
+      height: 100vh;
+      position: relative;
+      overflow: hidden;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+      color: white;
+      opacity: 0;
+      transition: opacity 2s ease;
+    }
+
+    /* background = group vibe */
+    #narutoFinal {
+      background: url('https://i.imgur.com/your-naruto-group.jpg') center/cover no-repeat;
+    }
+
+    .overlay {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: url('https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif') center/cover;
+      opacity: 0.6;
+      mix-blend-mode: screen;
+    }
+
+    #narutoFinal h1 {
+      position: relative;
+      font-size: 38px;
+      text-shadow: 0 0 20px orange;
+    }
+
+    #narutoFinal p {
+      position: relative;
+      font-size: 20px;
+      background: rgba(0,0,0,0.6);
+      padding: 10px 20px;
+      border-radius: 10px;
+    }
+
+    .naruto {
+      position: absolute;
+      bottom: 0;
+      width: 260px;
+      height: 420px;
+      background: url('https://i.imgur.com/naruto-front.png') center/contain no-repeat;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<!-- 🎊 INTRO -->
+<div id="intro">
+  <div class="confetti"></div>
+  <h1>🎉 Happy Birthday 🎂</h1>
+  <p>Click to start your journey 🍥</p>
+  <button onclick="start()">Start</button>
+</div>
+
+<!-- 💙 MESSAGE -->
+<div id="msg">
+  <p>
+    You’re my little legend.<br><br>
+
+    I don’t always say it… but I’m really proud of you.<br><br>
+
+    Watching you grow, fail, and still keep going…<br>
+    means more than you think.<br><br>
+
+    No matter what happens,<br>
+    I’ve always got your back 💙
+  </p>
+</div>
+
+<!-- 🎂 CAKE -->
+<div id="cakeScreen">🎂</div>
+
+<!-- 🎆 FIREWORKS (background keeps running) -->
+<div id="fireworks">
+  <div class="fireworks-bg"></div>
+</div>
+
+<!-- 🍥 FINAL NARUTO -->
+<div id="narutoFinal">
+  <div class="overlay"></div>
+
+  <h1>Happy Birthday Vindinu 🍥</h1>
+  <p>Naruto: You’re the best ❤️</p>
+
+  <div class="naruto"></div>
+</div>
+
+<script>
+
+function start() {
+  document.getElementById("intro").style.display = "none";
+  document.getElementById("msg").style.display = "flex";
+
+  setTimeout(() => {
+    document.getElementById("msg").onclick = cakeStage;
+  }, 4000);
+}
+
+function cakeStage() {
+  document.getElementById("msg").style.display = "none";
+  document.getElementById("cakeScreen").style.display = "flex";
+
+  setTimeout(fireworkStage, 2000);
+}
+
+function fireworkStage() {
+  document.getElementById("cakeScreen").style.display = "none";
+  document.getElementById("fireworks").style.display = "flex";
+
+  setTimeout(finalStage, 3000);
+}
+
+function finalStage() {
+  const naruto = document.getElementById("narutoFinal");
+  naruto.style.display = "flex";
+
+  setTimeout(() => {
+    naruto.style.opacity = "1";
+  }, 100);
+}
+
+</script>
+
+</body>
+</html>
